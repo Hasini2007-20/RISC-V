@@ -149,6 +149,5 @@ The testbench tries n = 10, 100, 0 and 255 and prints the LED value for each, wi
 ## References
 
 - The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA, RISC-V International
-- D. Patterson and J. Hennessy, *Computer Organization and Design: RISC-V Edition*
 - S. Harris and D. Harris, *Digital Design and Computer Architecture: RISC-V Edition*
 - Digilent, *Basys 3 FPGA Board Reference Manual*
