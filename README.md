@@ -1,8 +1,8 @@
 # 32-bit Single-Cycle RISC-V Processor on the Basys3 FPGA
 
-A small RISC-V (RV32I subset) processor written in Verilog and run on a Digilent Basys3 board. It runs a short program that adds up the first **n** natural numbers (1 + 2 + 3 + ... + n). You set **n** on the slide switches, and the answer shows up in binary on the LEDs and in decimal on the seven-segment display.
+A RISC-V processor written in Verilog and run on a Digilent Basys3 board. It runs a short program that adds up the first **n** natural numbers (1 + 2 + 3 + ... + n). You set **n** on the slide switches, and the answer shows up in binary on the LEDs and in decimal on the seven-segment display.
 
-We built this to understand how an instruction set actually turns into hardware, so we kept the design small and easy to read rather than fast or fancy.
+
 
 **Team:** Rajagiri Moksha Sri Harini (25EC01032) and Pippadipally Hasini (25EC01027)
 
@@ -13,11 +13,11 @@ We built this to understand how an instruction set actually turns into hardware,
 - Reads **n** (0 to 255) from switches SW1 to SW8.
 - Runs a loop on the processor that computes n(n + 1)/2.
 - Shows the sum in binary on LD0 to LD15 and in decimal on the four-digit display.
-- Repeats forever, so the output follows the switches. Moving a switch updates the result almost instantly (the worst case, n = 255, takes 770 clock cycles, about 31 microseconds).
+- Repeats forever, so the output follows the switches. Moving a switch updates the result.
 
 | Item | Details |
 |---|---|
-| Board | Digilent Basys3 (Artix-7 XC7A35T, part `xc7a35tcpg236-1`) |
+| Board | Digilent Basys3 |
 | Tools | Verilog, Xilinx Vivado |
 | Design | 32-bit, single-cycle, RV32I subset |
 | Clock | 100 MHz board clock divided by 4 = 25 MHz for the processor |
@@ -94,7 +94,7 @@ There are no special input or output instructions. The switches and LEDs sit at 
 | `0x1C` | `0x00B2A223` | `sw   x11, 4(x5)` |
 | `0x20` | `0xFE0002E3` | `beq  x0, x0, -28` |
 
-In plain words: set up the I/O address, read n, clear the sum, then keep adding n to the sum and counting n down until it hits zero. Write the sum to the LEDs, then jump back and read the switches again. One pass takes 5 + 3n instructions.
+set up the I/O address, read n, clear the sum, then keep adding n to the sum and counting n down until it hits zero. Write the sum to the LEDs, then jump back and read the switches again. One pass takes 5 + 3n instructions.
 
 ### Switch handling and clock
 
@@ -146,12 +146,6 @@ The testbench tries n = 10, 100, 0 and 255 and prints the LED value for each, wi
 
 ---
 
-## Limitations and ideas for later
-
-- Only a small part of RV32I is implemented. Shifts, `slt`, the other loads and stores, and `jal` / `jalr` are missing.
-- The program is fixed in `instr_mem.v`. Loading programs from a file or over UART would make it reusable.
-- The display cannot show sums above 9999. Scrolling the digits would fix that.
-- A pipelined version would allow a much higher clock frequency.
 
 ## References
 
