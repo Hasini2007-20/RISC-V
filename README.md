@@ -39,7 +39,6 @@ A RISC-V processor written in Verilog and run on a Digilent Basys3 board. It run
 | `control_unit.v` | Turns the opcode and funct fields into control signals. |
 | `instr_mem.v` | Read-only memory holding the program. |
 | `data_mem.v` | 64-word RAM plus the memory-mapped switches and LEDs. |
-| `seven_seg.v` | Drives the seven-segment display and converts the sum to decimal. |
 | `tb_riscv__final.v` | Simulation testbench (module `tb_riscv`). Not used for synthesis. |
 | `basys3_final.xdc` | Constraints file: pin assignments and the 100 MHz clock. |
 
